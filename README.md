@@ -37,8 +37,15 @@ formatted into a single line like so:
 ```
 {"task_id": "Corresponding HumanEval task ID", "completion": "Completion only without the prompt"}
 ```
-We provide `example_problem.jsonl` and `example_solutions.jsonl` under `data`
-to illustrate the format and help with debugging.
+The files in `data/` illustrate how problems and samples fit together:
+
+- `example_problem.jsonl` defines one task, `test/0`, with its prompt, entry point,
+  tests, and canonical solution.
+- `example_samples.jsonl` contains six candidate completions for that task.
+  Each line pairs the same `task_id` with a `completion` that continues the prompt.
+
+To evaluate your own samples against HumanEval, use the task IDs returned by
+`read_problems()`. You don't need to create a separate problem file.
 
 Here is nearly functional example code (you just have to provide
 `generate_one_completion` to make it work) that saves generated completions to
